@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "start": "node crawler_unofficial.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.2",
+    "googleapis": "^159.0.0",
+    "youtube-search-api": "^2.0.1"
+  }
+}

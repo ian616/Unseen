@@ -1,0 +1,20 @@
+#root {
+    height: 100em;
+    width: 100%;
+    min-width: 40em;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    .App {
+        height: 100%;
+        width: 100%;
+        max-width: 70em;
+        background: url("/assets/paper_background.jpeg") repeat center center;
+        background-size: 700px auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}

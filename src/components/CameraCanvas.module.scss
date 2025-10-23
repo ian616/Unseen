@@ -1,0 +1,34 @@
+.container {
+    position: absolute;
+    right: 0;
+    top: 35em;
+    height: fit-content;
+    width: fit-content;
+
+    &.centered {
+        left: 50%;
+        bottom: 300px;
+        translate: -50% 0;
+    }
+
+    .movable {
+        position: relative;
+        will-change: transform;
+
+        width: 38em;
+        aspect-ratio: 1;
+
+        .camera_canvas {
+            width: 100%;
+            height: 100%;
+        }
+        .hotspot {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            path {
+                cursor: pointer;
+            }
+        }
+    }
+}
