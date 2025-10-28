@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Application, Assets, AnimatedSprite, Texture } from "pixi.js";
 import VideoCanvas from "./VideoCanvas";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./CameraCanvas.module.scss";
 
 export default function CameraCanvas() {
@@ -15,14 +16,16 @@ export default function CameraCanvas() {
 
     const startedRef = useRef(false); // 중복실행 방지
 
+    gsap.registerPlugin(ScrollTrigger); 
+
     // hover animation
     useEffect(() => {
         const el = wrapperRef.current;
         if (!el) return;
 
         gsap.to(el, {
-            scale: hover ? 1.04 : 1,
-            duration: 0.2,
+            scale: hover ? 1.03 : 1,
+            duration: 0.15,
             ease: "power2.out",
             transformOrigin: "50% 50%",
             overwrite: "auto",
@@ -107,7 +110,7 @@ export default function CameraCanvas() {
         // 스프라이트 프레임
         tl.to(proxy, {
             frame: total,
-            duration: 1,
+            duration: 1.5,
             ease: "linear",
             onUpdate: () => anim.gotoAndStop(Math.floor(proxy.frame)),
         });
@@ -119,7 +122,7 @@ export default function CameraCanvas() {
                 x: dx,
                 y: dy,
                 rotation: 0,
-                duration: 1,
+                duration: 1.5,
                 ease: "power2.inOut",
                 force3D: true,
             },
@@ -131,7 +134,7 @@ export default function CameraCanvas() {
     useEffect(() => {
         initPixi();
         if (wrapperRef.current) {
-            gsap.set(wrapperRef.current, { rotation: 30 });
+            gsap.set(wrapperRef.current, { rotation: 20 });
         }
         return () => {
             if (appRef.current) {
@@ -139,6 +142,31 @@ export default function CameraCanvas() {
                 appRef.current = null;
             }
             animRef.current = null;
+        };
+    }, []);
+
+    // fade-in 애니메이션
+    useEffect(() => {
+        if (!wrapperRef.current) return;
+        const el = wrapperRef.current;
+
+        gsap.set(el, { x: 300, opacity: 0 });
+
+        const tween = gsap.to(el, {
+            x: 0,
+            opacity: 1,
+            duration: 0.8,
+            ease: "power3.out",
+            scrollTrigger: {
+                trigger: el,
+                start: "top 50%", 
+                toggleActions: "play none none reverse",
+            },
+            toggleActions: 1,
+        });
+
+        return () => {
+            tween.kill();
         };
     }, []);
 

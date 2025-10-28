@@ -1,15 +1,15 @@
 import Main from "./pages/Main";
 import "./App.scss";
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 
 function App() {
-    useEffect(() => {
-        window.scrollTo(0, 0);
+    useLayoutEffect(() => {
         if ("scrollRestoration" in history) {
             history.scrollRestoration = "manual";
         }
+        window.scrollTo(0, 0);
     }, []);
-    
+
     return (
         <>
             <div className="App">

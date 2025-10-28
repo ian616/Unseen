@@ -1,0 +1,18 @@
+.container {
+    position: absolute;
+    top: 50em;
+    left: 5em;
+    width: 17em;
+
+    transform: rotate(-20deg);
+
+    user-select: none;
+    filter: drop-shadow(2px 3px 4px rgba(0, 0, 0, 0.3));
+    
+    cursor: pointer;
+    transition: all 0.1s ease-out;
+    &:hover {
+        scale: 1.05;
+    }
+    
+}

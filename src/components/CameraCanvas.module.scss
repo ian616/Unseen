@@ -1,7 +1,7 @@
 .container {
     position: absolute;
     right: 0;
-    top: 35em;
+    top: -7em;
     height: fit-content;
     width: fit-content;
 
@@ -9,6 +9,11 @@
         left: 50%;
         bottom: 300px;
         translate: -50% 0;
+        .hotspot {
+            path {
+                pointer-events: none;
+            }
+        }
     }
 
     .movable {
@@ -26,7 +31,9 @@
             position: absolute;
             inset: 0;
             z-index: 10;
+            pointer-events: none;
             path {
+                pointer-events: auto;
                 cursor: pointer;
             }
         }

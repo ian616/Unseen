@@ -1,5 +1,9 @@
+@import url("https://use.typekit.net/waj7act.css");
+
 .container {
     padding: 2em;
+    z-index: 100;
+    pointer-events: none;
 
     .title {
         width: 34em;
@@ -16,23 +20,34 @@
         }
     }
 
-    .description {
-        font-family: "ZTChintzy", serif;
-        font-size: 1.2em;
-        opacity: 0.7;
-        font-style: normal;
-        font-weight: 400;
+    .description_box {
+        background: url("/assets/title_background.png") center center no-repeat;
+        background-size: contain;
 
-        line-height: 1.8;
-        letter-spacing: -0.02em;
+        position: relative;
+        height: 35em;
+        width: 65em;
 
-        // background: rgba(0, 0, 0, 0.02);
-        // backdrop-filter: blur(6px);
+        margin-top: 4em;
+        padding: 0 3em;
 
-        margin-top: 2em;
-        padding: 0 1em;
-        border-radius: 16px;
+        transform: rotate(3deg);
 
-        box-shadow: 0 3px 5px rgba(0, 0, 0, 0.05);
+        .description {
+            position: absolute;
+            top: 26%;
+            width: 48em;
+
+            transform: rotate(-3deg);
+            font-family: "adobe-handwriting-tiffany", sans-serif;
+            font-size: 1.4em;
+            opacity: 0.7;
+            font-style: normal;
+            font-weight: 600;
+
+            line-height: 1.8;
+
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.05);
+        }
     }
 }

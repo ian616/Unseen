@@ -1,0 +1,94 @@
+.container {
+    margin-top: 7em;
+
+    position: absolute;
+    top: -47em;
+    right: 4em;
+    display: flex;
+    user-select: none;
+    filter: drop-shadow(2px 3px 4px rgba(0, 0, 0, 0.3));
+
+    transform: rotate(-2deg);
+    z-index: 10;
+
+    .cat {
+        align-self: end;
+        width: 12em;
+
+        cursor: pointer;
+        transition: all 0.15s ease-out;
+
+        &:hover {
+            scale: 1.03;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+    }
+
+    .speechBubble {
+        position: absolute;
+        top: -3em;
+        right: 12.5em;
+        height: 9em;
+        width: 16em;
+        transform: translateX(-20px);
+        background: url("/assets/speech_bubble.png") no-repeat center;
+        background-size: contain;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.3em 1em 2.4em 1em;
+
+        .infoBox {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.5em;
+            color: #27272a;
+            width: 100%;
+            padding-left: 1em;
+
+            .linkRow {
+                display: flex;
+                align-items: center;
+                gap: 0.5em;
+                color: #27272a;
+                text-decoration: none;
+                font-size: 0.9em;
+                transition: all 0.15s ease-out;
+
+                &:hover {
+                    color: #71717a;
+                }
+
+                .icon {
+                    font-size: 1.2em;
+                }
+
+                .text {
+                    font-family: "Pretendard", sans-serif;
+                    font-weight: 600;
+                    letter-spacing: 0.03em;
+                }
+            }
+
+            .name {
+                display: flex;
+                align-items: center;
+
+                margin-top: 0.4em;
+                font-size: 0.7em;
+                font-weight: 400;
+                opacity: 0.9;
+                .flag {
+                    img {
+                        height: 1.2em;
+                    }
+                }
+            }
+        }
+    }
+}
