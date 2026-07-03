@@ -10,7 +10,9 @@
         pointer-events: none;
         user-select: none;
         filter: drop-shadow(2px 3px 4px rgba(0, 0, 0, 0.3));
+
         mix-blend-mode: multiply;
+        opacity: 0.9;
 
         img {
             display: block;

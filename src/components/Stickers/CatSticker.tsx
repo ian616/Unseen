@@ -37,7 +37,7 @@ export default function CatSticker() {
         return () => ctx.revert();
     }, []);
 
-    // 말풍선 타임라인 생성 
+    // 말풍선 타임라인 생성
     useLayoutEffect(() => {
         if (!renderBubble || !bubbleRef.current) return;
 
@@ -58,7 +58,7 @@ export default function CatSticker() {
         });
 
         bubbleTlRef.current = tl;
-        tl.play(0); 
+        tl.play(0);
     }, [renderBubble]);
 
     useEffect(() => {
@@ -94,7 +94,11 @@ export default function CatSticker() {
     return (
         <div className={styles.container} ref={containerRef}>
             <div className={styles.cat} onClick={handleClick}>
-                <img src="/assets/cat_sticker.png" alt="cat" />
+                <img
+                    src="/assets/cat_sticker.png"
+                    alt="cat"
+                    draggable={false}
+                />
             </div>
 
             {renderBubble && (

@@ -13,24 +13,12 @@ export default function CameraCanvas() {
     const animRef = useRef<AnimatedSprite | null>(null);
     const [played, setPlayed] = useState(false);
     const [hover, setHover] = useState(false);
+    const [fadeDone, setFadeDone] = useState(false);
 
     const startedRef = useRef(false); // 중복실행 방지
+    const idleStopRef = useRef<(() => void) | null>(null); // idle 모션 정지용
 
-    gsap.registerPlugin(ScrollTrigger); 
-
-    // hover animation
-    useEffect(() => {
-        const el = wrapperRef.current;
-        if (!el) return;
-
-        gsap.to(el, {
-            scale: hover ? 1.03 : 1,
-            duration: 0.15,
-            ease: "power2.out",
-            transformOrigin: "50% 50%",
-            overwrite: "auto",
-        });
-    }, [hover]);
+    gsap.registerPlugin(ScrollTrigger);
 
     const initPixi = async () => {
         if (!mountRef.current || appRef.current) return;
@@ -84,8 +72,58 @@ export default function CameraCanvas() {
         window.addEventListener("resize", onResize);
     };
 
+    const startIdleInfinity = () => {
+        const el = wrapperRef.current;
+        if (!el) return;
+        if (!fadeDone) return;
+
+        // 이미 돌고 있으면 무시
+        if (idleStopRef.current) return;
+
+        // 현재 위치/각도 기준으로 미세 진동
+        const baseX = 0;
+        const baseY = 0;
+        gsap.set(el, { x: 0, y: 0 }); 
+        const baseR = (gsap.getProperty(el, "rotation") as number) || 0;
+
+        const AMP_X = 16; // 좌우 흔들림 픽셀
+        const AMP_Y = 8; // 상하 흔들림 픽셀
+        const AMP_R = 0.8; // 회전 가감도(도)
+        const SPEED = 1.5; // 속도
+
+        const cb = (time: number) => {
+            // t를 느리게: GSAP time이 커서 스케일다운
+            const t = time * SPEED;
+            // Gerono 무한대: x = A*sin(t), y = B*sin(t)*cos(t) = 0.5B*sin(2t)
+            const x = baseX + AMP_X * Math.sin(t);
+            const y = baseY + (AMP_Y * Math.sin(2 * t)) / 2;
+            const r = baseR + AMP_R * Math.sin(t);
+            gsap.set(el, { x, y, rotation: r });
+        };
+
+        gsap.ticker.add(cb);
+        idleStopRef.current = () => {
+            gsap.ticker.remove(cb);
+            idleStopRef.current = null;
+            // 정지 시 살짝 원위치로 스무스하게 복귀
+            gsap.to(el, {
+                x: baseX,
+                y: baseY,
+                rotation: baseR,
+                duration: 0.2,
+                ease: "power1.out",
+            });
+        };
+    };
+
+    const stopIdleInfinity = () => {
+        idleStopRef.current?.();
+    };
+
     const playAnimation = () => {
         if (startedRef.current) return;
+        stopIdleInfinity();
+
         const anim = animRef.current;
         const el = wrapperRef.current;
         if (!anim || !el) return;
@@ -130,6 +168,40 @@ export default function CameraCanvas() {
         );
     };
 
+    // played 상태에 따라 idle on/off
+    useEffect(() => {
+        if (!wrapperRef.current) return;
+        if (!fadeDone) {
+            stopIdleInfinity();
+            return;
+        }
+
+        if (!played) {
+            startIdleInfinity();
+        } else {
+            stopIdleInfinity();
+        }
+
+        return () => {
+            // 컴포넌트 unmount 시 정리
+            stopIdleInfinity();
+        };
+    }, [played, fadeDone]);
+
+    // hover 애니메이션
+    useEffect(() => {
+        const el = wrapperRef.current;
+        if (!el) return;
+
+        gsap.to(el, {
+            scale: hover ? 1.03 : 1,
+            duration: 0.15,
+            ease: "power2.out",
+            transformOrigin: "50% 50%",
+            overwrite: "auto",
+        });
+    }, [hover]);
+
     // camera 애니메이션
     useEffect(() => {
         initPixi();
@@ -159,10 +231,12 @@ export default function CameraCanvas() {
             ease: "power3.out",
             scrollTrigger: {
                 trigger: el,
-                start: "top 50%", 
-                toggleActions: "play none none reverse",
+                start: "top 50%"
             },
             toggleActions: 1,
+            onComplete: () => {
+                requestAnimationFrame(() => setFadeDone(true));
+            },
         });
 
         return () => {
